@@ -40,6 +40,7 @@ targets:
         # sont donnés à la construction par les secrets GitHub ADMOB_APP_ID et ADMOB_BANNIERE.
         ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
         ADMOB_BANNIERE: ""
+        ADMOB_PLEIN_ECRAN: ""
         PRODUCT_BUNDLE_IDENTIFIER: com.simplecommercess.app
         PRODUCT_NAME: SimpleCommerce
         TARGETED_DEVICE_FAMILY: "1"
@@ -67,6 +68,8 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         GADApplicationIdentifier: $(ADMOB_APP_ID)
         SCBanniereAdMob: $(ADMOB_BANNIERE)
+        SCPleinEcranAdMob: $(ADMOB_PLEIN_ECRAN)
+        NSUserTrackingUsageDescription: "Pour vous montrer des publicités qui correspondent mieux à vos centres d'intérêt. Vous verrez autant de publicités en refusant."
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
         NSCameraUsageDescription: "Pour prendre en photo vos produits et les ajouter directement à votre site."

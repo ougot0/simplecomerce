@@ -309,6 +309,12 @@ ou la supprimer que sur demande. Encore une fois : **aucun lien avec le portail 
 
 ## 12. Journal
 
+- 26/11/2026 (2) : « des pubs qui rapportent plus » → il choisit les 3 propositions. **Version Z17 + app 1.1** : bandeau
+  **adaptatif pleine largeur** ; **publicité plein écran** (interstitiel, secret `ADMOB_PLEIN_ECRAN`, facultatif) au plus
+  1 / 5 min et jamais dans les 2 premières minutes, seulement sur les pages « calmes » ; **« Autoriser le suivi ? »** (ATT,
+  `NSUserTrackingUsageDescription`) après l'accord RGPD. Le portail envoie `sc-pub` = 0 / 1 (bandeau) / 2 (bandeau + plein
+  écran permis) via `Billing::adsLevel` (GET sur /sites, /aide, /s/{slug}, ses listes, historique, commandes, avis,
+  statistiques, photos, brouillons ; jamais éditeur, réglages, compte, connexion). Pas de pub récompensée (rien à débloquer).
 - 26/11/2026 : « je veux des pubs dans l'app » (pubs affichées dans l'application, pas acheter de la pub). **Version Z16 + app 1.1** :
   bandeau **Google AdMob** (320×50) en bas de l'application (`application-iphone/SimpleCommerce/Publicite.swift`, paquets SPM
   GoogleMobileAds 11.13.0 + UserMessagingPlatform 2.7.0 dans `project.yml`, consentement RGPD par UMP, **pas** de demande de

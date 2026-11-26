@@ -2,8 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- L'application ne suit personne d'une application à l'autre. Le bandeau publicitaire (Google AdMob) apporte
-	     sa propre déclaration de confidentialité dans la bibliothèque de Google. -->
+	<!-- Le code de l'application ne suit personne lui-même. Les publicités (Google AdMob) apportent leur propre déclaration
+	     de confidentialité dans la bibliothèque de Google ; le suivi n'a lieu que si la personne l'accepte (« Autoriser le suivi ? »). -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>

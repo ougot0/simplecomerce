@@ -20,7 +20,7 @@ $v = @filemtime(SC_ROOT . '/public/assets/app.css') . @filemtime(SC_ROOT . '/pub
 <?php endif ?>
 <meta name="theme-color" content="#f4efe6">
 <?php if (\SimpleCommerce\Http\Req::inApp()): $scUid = \SimpleCommerce\Services\Auth::userId(); ?>
-<meta name="sc-pub" content="<?= $scUid && \SimpleCommerce\Services\Billing::showAds(\SimpleCommerce\Repo::user($scUid)) ? '1' : '0' ?>">
+<meta name="sc-pub" content="<?= $scUid ? \SimpleCommerce\Services\Billing::adsLevel(\SimpleCommerce\Repo::user($scUid), \SimpleCommerce\Http\Req::method(), \SimpleCommerce\Http\Req::path()) : 0 ?>">
 <?php endif ?>
 <meta name="csrf" content="<?= e(session_status() === PHP_SESSION_ACTIVE ? Session::csrf() : '') ?>">
 <?php $scName = \SimpleCommerce\Services\Studio::name(); ?>

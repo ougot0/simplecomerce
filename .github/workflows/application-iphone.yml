@@ -107,6 +107,7 @@ jobs:
       # Identifiants AdMob (publicité dans l'application) : sans eux, l'application part sans aucune publicité.
       ADMOB_APP: ${{ secrets.ADMOB_APP_ID || vars.ADMOB_APP_ID }}
       ADMOB_BANDEAU: ${{ secrets.ADMOB_BANNIERE || vars.ADMOB_BANNIERE }}
+      ADMOB_PLEIN: ${{ secrets.ADMOB_PLEIN_ECRAN || vars.ADMOB_PLEIN_ECRAN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -136,7 +137,7 @@ jobs:
         run: |
           PUB=()
           if [ -n "$ADMOB_APP" ] && [ -n "$ADMOB_BANDEAU" ]; then
-            PUB=(ADMOB_APP_ID="$ADMOB_APP" ADMOB_BANNIERE="$ADMOB_BANDEAU")
+            PUB=(ADMOB_APP_ID="$ADMOB_APP" ADMOB_BANNIERE="$ADMOB_BANDEAU" ADMOB_PLEIN_ECRAN="$ADMOB_PLEIN")
             echo "Publicité AdMob : activée."
           else
             echo "::notice::Secrets ADMOB_APP_ID et ADMOB_BANNIERE absents : application envoyée sans publicité."

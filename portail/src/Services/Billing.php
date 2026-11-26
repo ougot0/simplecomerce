@@ -169,6 +169,20 @@ final class Billing
         return !self::active($user); // abonné, essai en cours ou compte offert : pas de publicité
     }
 
+    /**
+     * Valeur de la balise <meta name="sc-pub"> lue par l'application : 0 = aucune publicité, 1 = bandeau seulement,
+     * 2 = bandeau, et une publicité plein écran est permise ici (pages de consultation : jamais pendant qu'on écrit,
+     * qu'on publie, qu'on se connecte ou qu'on règle quelque chose).
+     */
+    public static function adsLevel(?array $user, string $method, string $path): int
+    {
+        if (!self::showAds($user)) {
+            return 0;
+        }
+        $calm = $method === 'GET' && (bool) preg_match('#^/(sites|aide|s/[a-z0-9-]+(/(r/[\w-]+|historique|commandes|avis|statistiques|photos|brouillons))?)/?$#', $path);
+        return $calm ? 2 : 1;
+    }
+
     /** Ce compte peut-il publier ? */
     public static function active(array $user): bool
     {

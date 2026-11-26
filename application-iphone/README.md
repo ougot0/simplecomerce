@@ -128,8 +128,10 @@ l'application iPhone ».
 2. AdMob → **Confidentialité et messages** → créer le message **RGPD** (consentement européen) et le publier.
 3. Dans GitHub → Settings → Secrets and variables → Actions, ajouter deux secrets :
    - `ADMOB_APP_ID` : l'identifiant de l'application, de la forme `ca-app-pub-1234567890123456~1234567890` ;
-   - `ADMOB_BANNIERE` : l'identifiant du bloc bannière, de la forme `ca-app-pub-1234567890123456/1234567890`.
+   - `ADMOB_BANNIERE` : l'identifiant du bloc bannière, de la forme `ca-app-pub-1234567890123456/1234567890` ;
+   - `ADMOB_PLEIN_ECRAN` (facultatif) : l'identifiant d'un bloc **« Interstitiel »** (publicité plein écran, au plus une
+     toutes les 5 minutes, seulement sur les pages de consultation).
 4. Lancer l'envoi à Apple (Run workflow → « Envoyer à Apple »), puis, dans App Store Connect, mettre à jour la
-   **confidentialité de l'app** (données utilisées pour la publicité par un tiers, sans suivi) avant de soumettre la 1.1.
+   **confidentialité de l'app** (données utilisées pour la publicité par un tiers, **avec suivi** si la personne accepte « Autoriser le suivi ? ») avant de soumettre la 1.1.
 
 Sans ces deux secrets, l'application est envoyée **sans aucune publicité**.

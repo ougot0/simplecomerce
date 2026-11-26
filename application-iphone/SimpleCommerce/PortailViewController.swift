@@ -15,6 +15,7 @@ final class PortailViewController: UIViewController {
     private let publicite = Publicite()
     private var basSansPub: NSLayoutConstraint!
     private var basAvecPub: NSLayoutConstraint!
+    private var hauteurPub: NSLayoutConstraint!
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
 
@@ -61,13 +62,14 @@ final class PortailViewController: UIViewController {
         let zone = view.safeAreaLayoutGuide
         basSansPub = webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         basAvecPub = webView.bottomAnchor.constraint(equalTo: publicite.bandeau.topAnchor)
+        hauteurPub = publicite.bandeau.heightAnchor.constraint(equalToConstant: 50)
+        hauteurPub.isActive = true
         NSLayoutConstraint.activate([
             webView.topAnchor.constraint(equalTo: zone.topAnchor),
             basSansPub,
             publicite.bandeau.bottomAnchor.constraint(equalTo: zone.bottomAnchor),
-            publicite.bandeau.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            publicite.bandeau.widthAnchor.constraint(equalToConstant: 320),
-            publicite.bandeau.heightAnchor.constraint(equalToConstant: 50),
+            publicite.bandeau.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            publicite.bandeau.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             horsConnexion.topAnchor.constraint(equalTo: view.topAnchor),
@@ -115,7 +117,9 @@ final class PortailViewController: UIViewController {
     private func lirePublicite() {
         webView.evaluateJavaScript("(document.querySelector('meta[name=\"sc-pub\"]') || {}).content || ''") { [weak self] valeur, _ in
             guard let self else { return }
-            self.publicite.afficher((valeur as? String) == "1", depuis: self)
+            let largeur = self.view.bounds.width
+            self.hauteurPub.constant = self.publicite.taille(pour: largeur).height
+            self.publicite.afficher(niveau: Int(valeur as? String ?? "") ?? 0, largeurEcran: largeur, depuis: self)
         }
     }
 
