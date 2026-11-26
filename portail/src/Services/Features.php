@@ -21,6 +21,7 @@ final class Features
         'telephone' => ['Aperçu sur téléphone', 'Bouton « Sur téléphone » en haut du menu de chaque site.'],
         'parrainage' => ['Parrainage', 'Lien de parrainage dans « Mon compte ».'],
         'aide' => ['« Besoin d\'aide ? »', 'Formulaire pour vous écrire, en bas du menu.'],
+        'pub' => ['Publicités dans l\'application iPhone', 'Petit bandeau publicitaire en bas de l\'application, seulement pour les comptes qui ne paient pas d\'abonnement. Jamais pour les abonnés ni pour vous.'],
     ];
 
     private static ?array $cache = null;

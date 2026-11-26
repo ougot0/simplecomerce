@@ -19,6 +19,9 @@ $v = @filemtime(SC_ROOT . '/public/assets/app.css') . @filemtime(SC_ROOT . '/pub
 <meta name="robots" content="noindex, nofollow">
 <?php endif ?>
 <meta name="theme-color" content="#f4efe6">
+<?php if (\SimpleCommerce\Http\Req::inApp()): $scUid = \SimpleCommerce\Services\Auth::userId(); ?>
+<meta name="sc-pub" content="<?= $scUid && \SimpleCommerce\Services\Billing::showAds(\SimpleCommerce\Repo::user($scUid)) ? '1' : '0' ?>">
+<?php endif ?>
 <meta name="csrf" content="<?= e(session_status() === PHP_SESSION_ACTIVE ? Session::csrf() : '') ?>">
 <?php $scName = \SimpleCommerce\Services\Studio::name(); ?>
 <title><?= e(($title ?? '') !== '' ? (!empty($indexable) ? $scName . ' — ' . $title : $title . ' — ' . $scName) : $scName) ?></title>

@@ -154,6 +154,21 @@ final class Billing
         Db::run("UPDATE sc_billing SET $sets WHERE user_id = ?", [...array_values($patch), $userId]);
     }
 
+    /**
+     * Afficher le bandeau publicitaire dans l'application iPhone à ce compte ? Jamais pour l'administrateur, ni pour un
+     * compte abonné (ou offert) : seulement quand les abonnements sont en service et que ce compte ne paie pas.
+     */
+    public static function showAds(?array $user): bool
+    {
+        if (!$user || !empty($user['is_admin']) || !Features::on('pub')) {
+            return false;
+        }
+        if (!self::enabled()) {
+            return true; // abonnements pas encore en service : personne ne paie
+        }
+        return !self::active($user); // abonné, essai en cours ou compte offert : pas de publicité
+    }
+
     /** Ce compte peut-il publier ? */
     public static function active(array $user): bool
     {

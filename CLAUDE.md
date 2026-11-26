@@ -309,6 +309,15 @@ ou la supprimer que sur demande. Encore une fois : **aucun lien avec le portail 
 
 ## 12. Journal
 
+- 26/11/2026 : « je veux des pubs dans l'app » (pubs affichées dans l'application, pas acheter de la pub). **Version Z16 + app 1.1** :
+  bandeau **Google AdMob** (320×50) en bas de l'application (`application-iphone/SimpleCommerce/Publicite.swift`, paquets SPM
+  GoogleMobileAds 11.13.0 + UserMessagingPlatform 2.7.0 dans `project.yml`, consentement RGPD par UMP, **pas** de demande de
+  suivi Apple/ATT). Le portail décide page par page : `<meta name="sc-pub" content="1|0">` (seulement dans l'app) via
+  `Billing::showAds` = jamais l'admin, jamais un compte abonné/en essai/offert ; option « Publicités dans l'application iPhone »
+  dans Options du portail (`Features` 'pub'). Identifiants AdMob donnés à la construction par les secrets GitHub
+  `ADMOB_APP_ID` + `ADMOB_BANNIERE` (sans eux : aucune publicité ; App ID d'essai Google par défaut pour que le SDK démarre).
+  `MARKETING_VERSION` 1.1. À faire par lui : compte AdMob, bloc bannière, message RGPD, secrets, Run workflow « Envoyer à
+  Apple », confidentialité de l'app dans App Store Connect, soumission. Guide : `application-iphone/README.md`.
 - 19/11/2026 (2) : capture : « Aucun site n'a été trouvé sur votre hébergement ». Cause : la recherche se plaçait à `/`, qui en
   SFTP chez OVH est la **racine de tout le serveur**, pas le dossier personnel (`/home/coumaoq`) — c'était aussi pourquoi Z8/Z13
   ne trouvaient rien. **Version Z15** : `remoteRoot` « ~ » = dossier personnel du compte (`SftpBackend` : `realpath('.')`,

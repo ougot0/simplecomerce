@@ -12,6 +12,9 @@ final class PortailViewController: UIViewController {
     private var progression: NSKeyValueObservation?
     private var telechargements: [WKDownload: URL] = [:]
     private var derniereAdresse: URL?
+    private let publicite = Publicite()
+    private var basSansPub: NSLayoutConstraint!
+    private var basAvecPub: NSLayoutConstraint!
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
 
@@ -48,14 +51,23 @@ final class PortailViewController: UIViewController {
         horsConnexion.isHidden = true
         horsConnexion.reessayer = { [weak self] in self?.recharger() }
 
-        for vue in [webView!, horsConnexion, barre] as [UIView] {
+        publicite.preparer(dans: self)
+        publicite.changement = { [weak self] visible in self?.montrerBandeau(visible) }
+
+        for vue in [webView!, publicite.bandeau, horsConnexion, barre] as [UIView] {
             vue.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(vue)
         }
         let zone = view.safeAreaLayoutGuide
+        basSansPub = webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        basAvecPub = webView.bottomAnchor.constraint(equalTo: publicite.bandeau.topAnchor)
         NSLayoutConstraint.activate([
             webView.topAnchor.constraint(equalTo: zone.topAnchor),
-            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            basSansPub,
+            publicite.bandeau.bottomAnchor.constraint(equalTo: zone.bottomAnchor),
+            publicite.bandeau.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            publicite.bandeau.widthAnchor.constraint(equalToConstant: 320),
+            publicite.bandeau.heightAnchor.constraint(equalToConstant: 50),
             webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             horsConnexion.topAnchor.constraint(equalTo: view.topAnchor),
@@ -83,6 +95,27 @@ final class PortailViewController: UIViewController {
             webView.load(URLRequest(url: derniereAdresse ?? Reglages.depart))
         } else {
             webView.reload()
+        }
+    }
+
+    /// Le bandeau prend sa place en bas, la page remonte d'autant (rien n'est caché derrière).
+    private func montrerBandeau(_ visible: Bool) {
+        publicite.bandeau.isHidden = !visible
+        if visible {
+            basSansPub.isActive = false
+            basAvecPub.isActive = true
+        } else {
+            basAvecPub.isActive = false
+            basSansPub.isActive = true
+        }
+        view.layoutIfNeeded()
+    }
+
+    /// Le portail dit, sur chaque page, si ce compte voit la publicité.
+    private func lirePublicite() {
+        webView.evaluateJavaScript("(document.querySelector('meta[name=\"sc-pub\"]') || {}).content || ''") { [weak self] valeur, _ in
+            guard let self else { return }
+            self.publicite.afficher((valeur as? String) == "1", depuis: self)
         }
     }
 
@@ -166,7 +199,10 @@ extension PortailViewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         actualiser.endRefreshing()
         horsConnexion.isHidden = true
-        if let url = webView.url, Reglages.estDuPortail(url) { derniereAdresse = url }
+        if let url = webView.url, Reglages.estDuPortail(url) {
+            derniereAdresse = url
+            lirePublicite()
+        }
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {

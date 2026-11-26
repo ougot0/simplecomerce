@@ -115,3 +115,21 @@ Apple répond en général en 1 à 3 jours.
   Le portail (`Req::inApp()`) cache alors les boutons et liens de paiement, et le parrainage. Cette marque ne donne aucun droit.
 - **Pistes :** notifications « nouvelle commande » (il faut une clé APNs et un envoi depuis le portail) ; liens
   universels, pour que les liens de connexion reçus par e-mail ouvrent l'application (il faut le Team ID).
+
+## Publicité dans l'application (Google AdMob)
+
+Depuis la version 1.1, un petit bandeau publicitaire peut s'afficher en bas de l'application, **seulement pour les comptes
+qui ne paient pas d'abonnement** (jamais pour les abonnés, les comptes offerts ni l'administrateur). Le portail décide page
+par page (`<meta name="sc-pub">`) ; l'option s'éteint dans Administration → Options du portail → « Publicités dans
+l'application iPhone ».
+
+1. Créer un compte gratuit sur **admob.google.com** (avec un compte Google), ajouter l'application iOS « Simple Commerce »
+   (déjà publiée sur l'App Store), puis créer un **bloc d'annonces « Bannière »**.
+2. AdMob → **Confidentialité et messages** → créer le message **RGPD** (consentement européen) et le publier.
+3. Dans GitHub → Settings → Secrets and variables → Actions, ajouter deux secrets :
+   - `ADMOB_APP_ID` : l'identifiant de l'application, de la forme `ca-app-pub-1234567890123456~1234567890` ;
+   - `ADMOB_BANNIERE` : l'identifiant du bloc bannière, de la forme `ca-app-pub-1234567890123456/1234567890`.
+4. Lancer l'envoi à Apple (Run workflow → « Envoyer à Apple »), puis, dans App Store Connect, mettre à jour la
+   **confidentialité de l'app** (données utilisées pour la publicité par un tiers, sans suivi) avant de soumettre la 1.1.
+
+Sans ces deux secrets, l'application est envoyée **sans aucune publicité**.
