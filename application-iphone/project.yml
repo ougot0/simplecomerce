@@ -33,6 +33,7 @@ targets:
     dependencies:
       - package: GoogleMobileAds
       - package: UserMessagingPlatform
+        product: GoogleUserMessagingPlatform
     settings:
       base:
         # Identifiants AdMob. Par défaut ceux d'essai de Google (aucune vraie publicité, aucun revenu) ; les vrais
